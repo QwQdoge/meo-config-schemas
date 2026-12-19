@@ -1,0 +1,79 @@
+{
+  "schema": "meo-config/v1",
+  "id": "grub.default",
+  "appId": "grub",
+  "order": 20,
+  "title": "GRUB Bootloader",
+  "subtitle": "Default boot entry, menu timeout, and kernel parameters",
+  "icon": "restart_alt",
+  "path": "/etc/default/grub",
+  "format": "env",
+  "scope": "system",
+  "managedBy": "GRUB",
+  "postApplyHook": "grub-mkconfig",
+  "documentation": "https://wiki.archlinux.org/title/GRUB",
+  "translations": {
+    "zh_CN": {
+      "title": "GRUB 启动引导",
+      "subtitle": "默认启动项、菜单等待时间与内核启动参数"
+    }
+  },
+  "sections": [
+    {
+      "title": "Boot menu & kernel",
+      "translations": {
+        "zh_CN": {
+          "title": "启动菜单与内核参数"
+        }
+      },
+      "fields": [
+        {
+          "key": "GRUB_TIMEOUT",
+          "type": "slider",
+          "label": "Menu timeout",
+          "description": "Seconds to wait before booting the default entry (0 skips menu)",
+          "icon": "timer",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 5,
+          "suffix": " s",
+          "translations": {
+            "zh_CN": {
+              "label": "菜单等待时间",
+              "description": "自动进入默认系统的等待秒数（0 为跳过菜单）"
+            }
+          }
+        },
+        {
+          "key": "GRUB_DEFAULT",
+          "type": "text",
+          "label": "Default boot entry (GRUB_DEFAULT)",
+          "description": "Entry index (e.g. 0) or 'saved'",
+          "default": "0",
+          "quoted": false,
+          "translations": {
+            "zh_CN": {
+              "label": "默认启动项 (GRUB_DEFAULT)",
+              "description": "启动项序号（如 0）或 saved"
+            }
+          }
+        },
+        {
+          "key": "GRUB_CMDLINE_LINUX_DEFAULT",
+          "type": "text",
+          "label": "Kernel parameters (GRUB_CMDLINE_LINUX_DEFAULT)",
+          "description": "Space-separated kernel boot arguments",
+          "default": "quiet splash",
+          "quoted": true,
+          "translations": {
+            "zh_CN": {
+              "label": "内核启动参数",
+              "description": "以空格分隔的内核引导参数"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

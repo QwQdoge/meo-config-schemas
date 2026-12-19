@@ -1,0 +1,74 @@
+{
+  "schema": "meo-config/v1",
+  "id": "yay.json",
+  "appId": "yay",
+  "order": 40,
+  "title": "Yay (AUR)",
+  "subtitle": "Yay AUR helper settings: CleanAfter, SudoLoop, Devel",
+  "icon": "extension",
+  "path": "$XDG_CONFIG_HOME/yay/config.json",
+  "format": "json",
+  "scope": "user",
+  "managedBy": "User",
+  "documentation": "https://github.com/Jguer/yay",
+  "translations": {
+    "zh_CN": {
+      "title": "Yay (AUR 助手)",
+      "subtitle": "管理 Yay 构建清理、权限保活与开发包更新"
+    }
+  },
+  "sections": [
+    {
+      "title": "Yay options",
+      "translations": {
+        "zh_CN": {
+          "title": "Yay 选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "sudoloop",
+          "type": "toggle",
+          "label": "Keep sudo alive (sudoloop)",
+          "description": "Refresh sudo credentials during long builds",
+          "icon": "lock_open",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "构建期间保持 sudo 权限",
+              "description": "避免长时间构建时重复输入密码"
+            }
+          }
+        },
+        {
+          "key": "cleanAfter",
+          "type": "toggle",
+          "label": "Clean build files after install",
+          "description": "Remove cached build sources after installing",
+          "icon": "cleaning_services",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "安装后自动清理构建文件",
+              "description": "安装后删除源码构建缓存"
+            }
+          }
+        },
+        {
+          "key": "devel",
+          "type": "toggle",
+          "label": "Check development (-git) updates",
+          "description": "Track VCS packages during upgrades",
+          "icon": "code",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "检查 -git 开发包更新",
+              "description": "更新时追踪 VCS 包变更"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

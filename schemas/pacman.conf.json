@@ -1,0 +1,115 @@
+{
+  "schema": "meo-config/v1",
+  "id": "pacman.conf",
+  "appId": "pacman",
+  "order": 10,
+  "title": "Pacman",
+  "subtitle": "Package manager options, ParallelDownloads, Color, and [multilib]",
+  "icon": "inventory_2",
+  "path": "/etc/pacman.conf",
+  "format": "ini",
+  "scope": "system",
+  "managedBy": "Arch / Meo",
+  "documentation": "https://wiki.archlinux.org/title/Pacman",
+  "translations": {
+    "zh_CN": {
+      "title": "Pacman 包管理",
+      "subtitle": "软件包管理器选项、并行下载数、彩色输出与 [multilib] 源"
+    }
+  },
+  "sections": [
+    {
+      "title": "Pacman options",
+      "translations": {
+        "zh_CN": {
+          "title": "Pacman 选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "multilib",
+          "type": "toggle",
+          "mode": "ini-section",
+          "section": "multilib",
+          "includeLine": "Include = /etc/pacman.d/mirrorlist",
+          "label": "Enable [multilib] repository",
+          "description": "Required for Steam and 32-bit gaming libraries",
+          "icon": "sports_esports",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "启用 [multilib] 32位软件源",
+              "description": "运行 Steam 与 32 位游戏库所需"
+            }
+          }
+        },
+        {
+          "key": "Color",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Color output",
+          "description": "Highlight package names and progress in terminal",
+          "icon": "palette",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "终端彩色输出",
+              "description": "在终端中高亮显示软件包名与进度"
+            }
+          }
+        },
+        {
+          "key": "VerbosePkgLists",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Verbose package lists",
+          "description": "Show old and new versions in a clean table",
+          "icon": "list",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "详细软件包列表",
+              "description": "以表格形式展示更新前后版本对比"
+            }
+          }
+        },
+        {
+          "key": "ILoveCandy",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Pac-Man progress bar (ILoveCandy)",
+          "description": "Classic Pac-Man progress animation in terminal",
+          "icon": "auto_awesome",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "吃豆人进度条 (ILoveCandy)",
+              "description": "终端经典吃豆人下载进度条"
+            }
+          }
+        },
+        {
+          "key": "ParallelDownloads",
+          "type": "slider",
+          "section": "options",
+          "label": "Parallel downloads",
+          "description": "Number of concurrent package downloads",
+          "icon": "download",
+          "min": 1,
+          "max": 16,
+          "step": 1,
+          "default": 5,
+          "translations": {
+            "zh_CN": {
+              "label": "并行下载数",
+              "description": "同时下载的软件包连接数"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

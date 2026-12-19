@@ -1,0 +1,63 @@
+{
+  "schema": "meo-config/v1",
+  "id": "nvidia.modprobe",
+  "appId": "nvidia",
+  "order": 80,
+  "title": "NVIDIA",
+  "subtitle": "Kernel module parameters for NVIDIA DRM modeset",
+  "icon": "memory",
+  "path": "/etc/modprobe.d/meo-nvidia.conf",
+  "format": "modprobe",
+  "module": "nvidia_drm",
+  "scope": "system",
+  "managedBy": "Meo",
+  "documentation": "https://wiki.archlinux.org/title/NVIDIA",
+  "translations": {
+    "zh_CN": {
+      "title": "NVIDIA 显卡内核参数",
+      "subtitle": "配置 Wayland 所需的 NVIDIA DRM 内核模块参数"
+    }
+  },
+  "sections": [
+    {
+      "title": "NVIDIA kernel module options",
+      "translations": {
+        "zh_CN": {
+          "title": "NVIDIA 内核模块选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "modeset",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable DRM kernel modesetting (modeset=1)",
+          "description": "Required for Wayland compositors on NVIDIA GPUs",
+          "icon": "memory",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "启用 DRM 内核模式设置 (modeset=1)",
+              "description": "NVIDIA 显卡运行 Wayland 桌面必需"
+            }
+          }
+        },
+        {
+          "key": "fbdev",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable framebuffer device (fbdev=1)",
+          "description": "Improves early boot console and Wayland handoff",
+          "icon": "desktop_windows",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "启用帧缓冲设备 (fbdev=1)",
+              "description": "改善启动控制台与 Wayland 切换表现"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "meo-config/v1",
+  "id": "omnistore.config",
+  "appId": "omnistore-bin",
+  "order": 50,
+  "title": "OmniStore",
+  "subtitle": "Unified software store package sources (Pacman, AUR, Flatpak, AppImage)",
+  "icon": "storefront",
+  "path": "$XDG_CONFIG_HOME/omnistore/config.json",
+  "format": "json",
+  "scope": "user",
+  "managedBy": "OmniStore",
+  "documentation": "https://meoarch.org/docs/",
+  "translations": {
+    "zh_CN": {
+      "title": "OmniStore 软件商店",
+      "subtitle": "统一管理商店搜索与安装来源（Pacman、AUR、Flatpak、AppImage）"
+    }
+  },
+  "sections": [
+    {
+      "title": "Package sources",
+      "translations": {
+        "zh_CN": {
+          "title": "软件来源开关"
+        }
+      },
+      "fields": [
+        {
+          "key": "search.sources.pacman",
+          "type": "toggle",
+          "label": "Pacman (Arch & Meo repositories)",
+          "description": "Search and install native system packages",
+          "icon": "inventory_2",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "Pacman（Arch 与 Meo 官方源）",
+              "description": "搜索和安装原生系统软件包"
+            }
+          }
+        },
+        {
+          "key": "search.sources.aur",
+          "type": "toggle",
+          "label": "AUR (Arch User Repository)",
+          "description": "Include community-maintained AUR packages",
+          "icon": "extension",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "AUR（Arch 社区仓库）",
+              "description": "包含社区维护的 AUR 软件包"
+            }
+          }
+        },
+        {
+          "key": "search.sources.flatpak",
+          "type": "toggle",
+          "label": "Flatpak (Flathub)",
+          "description": "Sandboxed desktop applications",
+          "icon": "apps",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "Flatpak（Flathub 沙盒应用）",
+              "description": "跨发行版沙盒桌面应用"
+            }
+          }
+        },
+        {
+          "key": "search.sources.appimage",
+          "type": "toggle",
+          "label": "AppImage",
+          "description": "Portable single-file Linux apps",
+          "icon": "archive",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "AppImage 便携应用",
+              "description": "免安装单文件 Linux 应用"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

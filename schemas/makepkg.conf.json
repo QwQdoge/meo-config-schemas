@@ -1,0 +1,46 @@
+{
+  "schema": "meo-config/v1",
+  "id": "makepkg.conf",
+  "appId": "pacman",
+  "order": 70,
+  "title": "makepkg (AUR Builds)",
+  "subtitle": "Parallel compiler flags (MAKEFLAGS) for faster AUR package compilation",
+  "icon": "build",
+  "path": "$XDG_CONFIG_HOME/pacman/makepkg.conf",
+  "format": "env",
+  "scope": "user",
+  "managedBy": "User",
+  "documentation": "https://wiki.archlinux.org/title/Makepkg",
+  "translations": {
+    "zh_CN": {
+      "title": "makepkg (AUR 编译加速)",
+      "subtitle": "配置多线程编译参数 MAKEFLAGS 以加速 AUR 软件包构建"
+    }
+  },
+  "sections": [
+    {
+      "title": "Build flags",
+      "translations": {
+        "zh_CN": {
+          "title": "编译参数"
+        }
+      },
+      "fields": [
+        {
+          "key": "MAKEFLAGS",
+          "type": "text",
+          "label": "Compiler parallelism (MAKEFLAGS)",
+          "description": "Example: -j$(nproc) or -j8",
+          "default": "-j$(nproc)",
+          "quoted": true,
+          "translations": {
+            "zh_CN": {
+              "label": "多线程编译参数 (MAKEFLAGS)",
+              "description": "例如：-j$(nproc) 或 -j8"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

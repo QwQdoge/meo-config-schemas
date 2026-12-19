@@ -1,0 +1,96 @@
+{
+  "schema": "meo-config/v1",
+  "id": "paru.conf",
+  "appId": "paru",
+  "order": 30,
+  "title": "Paru (AUR)",
+  "subtitle": "AUR helper behavior: BottomUp, SudoLoop, CleanAfter, Devel",
+  "icon": "extension",
+  "path": "$XDG_CONFIG_HOME/paru/paru.conf",
+  "format": "ini",
+  "scope": "user",
+  "managedBy": "User",
+  "documentation": "https://github.com/Morganamilo/paru",
+  "translations": {
+    "zh_CN": {
+      "title": "Paru (AUR 助手)",
+      "subtitle": "管理 AUR 搜索排序、保活提权、自动清理与开发包检查"
+    }
+  },
+  "sections": [
+    {
+      "title": "Paru options",
+      "translations": {
+        "zh_CN": {
+          "title": "Paru 选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "BottomUp",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Bottom-up search results",
+          "description": "Show closest matches at the bottom near the prompt",
+          "icon": "sort",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "搜索结果自底向上显示",
+              "description": "最匹配项显示在终端底部方便选择"
+            }
+          }
+        },
+        {
+          "key": "SudoLoop",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Keep sudo alive (SudoLoop)",
+          "description": "Avoid repeated password prompts during long AUR builds",
+          "icon": "lock_open",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "构建期间保持 sudo 权限",
+              "description": "避免编译大型 AUR 包时重复输入密码"
+            }
+          }
+        },
+        {
+          "key": "CleanAfter",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Clean build files after install",
+          "description": "Remove temporary build sources once installed",
+          "icon": "cleaning_services",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "安装后自动清理构建缓存",
+              "description": "安装完成后删除临时编译目录节省空间"
+            }
+          }
+        },
+        {
+          "key": "Devel",
+          "type": "toggle",
+          "mode": "ini-flag",
+          "section": "options",
+          "label": "Check -git / development packages",
+          "description": "Include VCS packages during system upgrades",
+          "icon": "code",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "检查 -git 开发版更新",
+              "description": "更新时一并检查源码仓库提交"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "meo-config/v1",
+  "id": "gamemode.ini",
+  "appId": "gamemode",
+  "order": 60,
+  "title": "GameMode",
+  "subtitle": "CPU governor, renice priority, and performance tuning for games",
+  "icon": "sports_esports",
+  "path": "$XDG_CONFIG_HOME/gamemode.ini",
+  "format": "ini",
+  "scope": "user",
+  "managedBy": "User",
+  "documentation": "https://github.com/FeralInteractive/gamemode",
+  "translations": {
+    "zh_CN": {
+      "title": "GameMode 游戏加速",
+      "subtitle": "游戏时的 CPU 调频策略、进程优先级与性能调优"
+    }
+  },
+  "sections": [
+    {
+      "title": "Performance tuning",
+      "translations": {
+        "zh_CN": {
+          "title": "性能调优"
+        }
+      },
+      "fields": [
+        {
+          "key": "desiredgov",
+          "type": "choice",
+          "section": "general",
+          "label": "CPU governor while gaming",
+          "description": "CPU scaling governor applied when a game starts",
+          "icon": "speed",
+          "default": "performance",
+          "options": [
+            {
+              "value": "performance",
+              "label": "Performance"
+            },
+            {
+              "value": "schedutil",
+              "label": "Balanced (schedutil)"
+            },
+            {
+              "value": "powersave",
+              "label": "Power save"
+            }
+          ],
+          "translations": {
+            "zh_CN": {
+              "label": "游戏时 CPU 调频策略",
+              "description": "启动游戏后自动切换的 CPU 性能模式"
+            }
+          }
+        },
+        {
+          "key": "renice",
+          "type": "slider",
+          "section": "general",
+          "label": "Process priority boost (renice)",
+          "description": "Higher value gives games more CPU scheduling priority (0–20)",
+          "icon": "bolt",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 10,
+          "translations": {
+            "zh_CN": {
+              "label": "游戏进程优先级提升 (renice)",
+              "description": "数值越大游戏获得的 CPU 调度优先级越高 (0–20)"
+            }
+          }
+        },
+        {
+          "key": "inhibit_screensaver",
+          "type": "slider",
+          "section": "general",
+          "label": "Inhibit screensaver (0=off, 1=on)",
+          "description": "Prevent screen lock while playing with a controller",
+          "icon": "visibility",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "default": 1,
+          "translations": {
+            "zh_CN": {
+              "label": "游戏时阻止息屏 (0=关, 1=开)",
+              "description": "使用手柄游玩时防止自动锁屏"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
