@@ -1,0 +1,66 @@
+{
+  "schema": "meo-config/v1",
+  "id": "amdgpu.modprobe",
+  "appId": "amdgpu",
+  "order": 81,
+  "title": "AMD Radeon (amdgpu)",
+  "subtitle": "Kernel module parameters for AMD Radeon GPUs",
+  "icon": "memory",
+  "path": "/etc/modprobe.d/meo-amdgpu.conf",
+  "format": "modprobe",
+  "module": "amdgpu",
+  "scope": "system",
+  "when": {
+    "gpuVendor": "amd"
+  },
+  "managedBy": "Meo",
+  "documentation": "https://wiki.archlinux.org/title/AMDGPU",
+  "translations": {
+    "zh_CN": {
+      "title": "AMD 显卡内核参数 (amdgpu)",
+      "subtitle": "配置 AMD Radeon 显卡的 amdgpu 内核模块参数"
+    }
+  },
+  "sections": [
+    {
+      "title": "AMDGPU kernel module options",
+      "translations": {
+        "zh_CN": {
+          "title": "AMDGPU 内核模块选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "deep_color",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable 10-bit Deep Color output (deep_color=1)",
+          "description": "Allow 30-bit / HDR-capable color depth on supported displays",
+          "icon": "palette",
+          "default": false,
+          "translations": {
+            "zh_CN": {
+              "label": "启用 10-bit 深色输出 (deep_color=1)",
+              "description": "在支持的显示器上允许 30-bit / HDR 色深输出"
+            }
+          }
+        },
+        {
+          "key": "audio",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable HDMI / DisplayPort audio (audio=1)",
+          "description": "Expose GPU audio output over HDMI and DisplayPort",
+          "icon": "volume_up",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "启用 HDMI / DP 音频输出 (audio=1)",
+              "description": "通过 HDMI 和 DisplayPort 输出显卡音频"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

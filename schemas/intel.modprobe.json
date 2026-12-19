@@ -1,0 +1,66 @@
+{
+  "schema": "meo-config/v1",
+  "id": "intel.modprobe",
+  "appId": "intel",
+  "order": 82,
+  "title": "Intel Graphics (i915)",
+  "subtitle": "Kernel module parameters for Intel integrated and Arc GPUs",
+  "icon": "memory",
+  "path": "/etc/modprobe.d/meo-intel.conf",
+  "format": "modprobe",
+  "module": "i915",
+  "scope": "system",
+  "when": {
+    "gpuVendor": "intel"
+  },
+  "managedBy": "Meo",
+  "documentation": "https://wiki.archlinux.org/title/Intel_graphics",
+  "translations": {
+    "zh_CN": {
+      "title": "Intel 显卡内核参数 (i915)",
+      "subtitle": "配置 Intel 核显与锐炫显卡的 i915 内核模块参数"
+    }
+  },
+  "sections": [
+    {
+      "title": "Intel i915 kernel module options",
+      "translations": {
+        "zh_CN": {
+          "title": "Intel i915 内核模块选项"
+        }
+      },
+      "fields": [
+        {
+          "key": "fastboot",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable seamless fastboot (fastboot=1)",
+          "description": "Avoid unnecessary modeset flicker during boot transition",
+          "icon": "bolt",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "启用无闪烁快速启动 (fastboot=1)",
+              "description": "减少开机阶段屏幕模式切换导致的闪烁"
+            }
+          }
+        },
+        {
+          "key": "enable_fbc",
+          "type": "toggle",
+          "mode": "modprobe-opt",
+          "label": "Enable framebuffer compression (enable_fbc=1)",
+          "description": "Reduces display memory bandwidth and improves laptop battery life",
+          "icon": "battery_saver",
+          "default": true,
+          "translations": {
+            "zh_CN": {
+              "label": "启用帧缓冲压缩 (enable_fbc=1)",
+              "description": "降低显存带宽占用，提升笔记本续航"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

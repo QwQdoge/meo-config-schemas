@@ -10,6 +10,9 @@
   "format": "modprobe",
   "module": "nvidia_drm",
   "scope": "system",
+  "when": {
+    "gpuVendor": "nvidia"
+  },
   "managedBy": "Meo",
   "documentation": "https://wiki.archlinux.org/title/NVIDIA",
   "translations": {
